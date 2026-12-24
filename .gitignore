@@ -1,0 +1,17 @@
+# Maven generated files
+target/
+
+# NetBeans local configuration
+nbproject/private/
+nbactions.xml
+nb-configuration.xml
+
+# Compiled Java files
+*.class
+
+# Log files
+*.log
+
+# Windows files
+Thumbs.db
+Desktop.ini
