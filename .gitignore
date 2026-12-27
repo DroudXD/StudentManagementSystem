@@ -15,3 +15,6 @@ nb-configuration.xml
 # Windows files
 Thumbs.db
 Desktop.ini
+
+# Zipkin server download
+zipkin-server/*.jar

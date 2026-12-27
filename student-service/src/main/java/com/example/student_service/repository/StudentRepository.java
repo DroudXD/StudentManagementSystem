@@ -1,7 +1,9 @@
 package com.example.student_service.repository;
 
 import com.example.student_service.model.Student;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Repository;
+import org.springframework.web.server.ResponseStatusException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,7 +41,8 @@ public class StudentRepository {
                 .filter(student ->
                         student.getStudentId().equals(id))
                 .findFirst()
-                .orElseThrow();
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Student not found"));
     }
 
     public List<Student> findAll() {
