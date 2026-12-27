@@ -67,7 +67,7 @@ public class Course {
     public String getInstructor() {
         return instructor;
     }
-
+ 
     public void setInstructor(String instructor) {
         this.instructor = instructor;
     }
