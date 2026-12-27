@@ -173,6 +173,25 @@
               }
             }
           ]
+        },
+        {
+          "name": "Get a student that does not exist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8081/api/students/999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -450,6 +469,25 @@
                 "exec": [
                   "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
                   "pm.test(\"Student is gone\", () => pm.expect(!pm.response.json().some(s => s.studentId === \"104\")).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get a student that does not exist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8080/api/students/999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));"
                 ]
               }
             }
