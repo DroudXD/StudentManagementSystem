@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import com.example.student_service.client.CourseClient;
 @RestController
 @RequestMapping("/api/students")
 //This defines the common URL path for all the endpoints inside our Controller.
@@ -16,6 +17,10 @@ public class StudentController {
     @Autowired
     private StudentRepository repository;
 
+    @Autowired
+    private CourseClient courseClient;
+        
+        
     @PostMapping
     public Student add(@RequestBody Student student) { //deserialization happens here
         return repository.addStudent(student);
@@ -43,5 +48,24 @@ public class StudentController {
     @DeleteMapping("/{id}")
     public void delete(@PathVariable("id") String id) {
         repository.delete(id);
+    }
+        @GetMapping("/{id}/details")
+    public Student details(@PathVariable("id") String id) {
+
+        Student record = repository.findById(id);
+
+        Student student = new Student(
+                record.getStudentId(),
+                record.getName(),
+                record.getEmail(),
+                record.getMajor(),
+                record.getYear()
+        );
+
+        student.setCourses(
+                courseClient.findByStudentId(student.getStudentId())
+        );
+
+        return student;
     }
 }

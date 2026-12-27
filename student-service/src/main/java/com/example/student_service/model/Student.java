@@ -1,5 +1,8 @@
 package com.example.student_service.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Student {
 
     private String studentId;
@@ -7,6 +10,7 @@ public class Student {
     private String email;
     private String major;
     private Integer year;
+    private List<Course> courses = new ArrayList<>();
 
     public Student() {
     }
@@ -61,4 +65,12 @@ public class Student {
         this.year = year;
     }
     
+    public List<Course> getCourses() {
+    return courses;
+    }
+
+    public void setCourses(List<Course> courses) {
+        this.courses = courses;
+    }
+
 }
