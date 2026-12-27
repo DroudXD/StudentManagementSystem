@@ -1,0 +1,579 @@
+{
+  "info": {
+    "name": "Student Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Student Service (8081)",
+      "item": [
+        {
+          "name": "Create student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8081/api/students",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": \"103\",\n  \"name\": \"Sara\",\n  \"email\": \"sara@example.com\",\n  \"major\": \"Information Technology\",\n  \"year\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Student returned\", () => pm.expect(pm.response.json().studentId === \"103\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get all students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8081/api/students"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"New student is in the list\", () => pm.expect(pm.response.json().some(s => s.studentId === \"103\")).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get student 101",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8081/api/students/101"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Correct student\", () => pm.expect(pm.response.json().studentId === \"101\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get student 101 details with courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8081/api/students/101/details"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Has 2 courses from course-service\", () => pm.expect(pm.response.json().courses.length === 2).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8081/api/students/103",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": \"103\",\n  \"name\": \"Sara Ali\",\n  \"email\": \"sara@example.com\",\n  \"major\": \"Information Technology\",\n  \"year\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Name updated\", () => pm.expect(pm.response.json().name === \"Sara Ali\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:8081/api/students/103"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Check student was deleted",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8081/api/students"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Student is gone\", () => pm.expect(!pm.response.json().some(s => s.studentId === \"103\")).to.be.true);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Course Service (8082)",
+      "item": [
+        {
+          "name": "Create course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8082/api/courses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 4,\n  \"courseCode\": \"AI\",\n  \"name\": \"Artificial Intelligence\",\n  \"credits\": 3,\n  \"department\": \"Informatics\",\n  \"instructor\": \"Instructor 4\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Course returned\", () => pm.expect(pm.response.json().id === 4).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get all courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8082/api/courses"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"New course is in the list\", () => pm.expect(pm.response.json().some(c => c.id === 4)).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get courses of student 101",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8082/api/courses/student/101"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Has 2 courses\", () => pm.expect(pm.response.json().length === 2).to.be.true);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Eureka (8761)",
+      "item": [
+        {
+          "name": "Registered services",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8761/eureka/apps"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const names = pm.response.json().applications.application.map(a => a.name);\n[\"STUDENT-SERVICE\", \"COURSE-SERVICE\", \"API-GATEWAY\"].forEach(n => pm.test(n + \" is registered\", () => pm.expect(names).to.include(n)));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. API Gateway (8080)",
+      "item": [
+        {
+          "name": "Create student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8080/api/students",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": \"104\",\n  \"name\": \"Sara\",\n  \"email\": \"sara@example.com\",\n  \"major\": \"Information Technology\",\n  \"year\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Student returned\", () => pm.expect(pm.response.json().studentId === \"104\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get all students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8080/api/students"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"New student is in the list\", () => pm.expect(pm.response.json().some(s => s.studentId === \"104\")).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get student 101",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8080/api/students/101"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Correct student\", () => pm.expect(pm.response.json().studentId === \"101\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get student 101 details with courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8080/api/students/101/details"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Has 2 courses from course-service\", () => pm.expect(pm.response.json().courses.length === 2).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8080/api/students/104",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": \"104\",\n  \"name\": \"Sara Ali\",\n  \"email\": \"sara@example.com\",\n  \"major\": \"Information Technology\",\n  \"year\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Name updated\", () => pm.expect(pm.response.json().name === \"Sara Ali\").to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:8080/api/students/104"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Check student was deleted",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8080/api/students"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Student is gone\", () => pm.expect(!pm.response.json().some(s => s.studentId === \"104\")).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8080/api/courses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 5,\n  \"courseCode\": \"AI\",\n  \"name\": \"Artificial Intelligence\",\n  \"credits\": 3,\n  \"department\": \"Informatics\",\n  \"instructor\": \"Instructor 4\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Course returned\", () => pm.expect(pm.response.json().id === 5).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get all courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8080/api/courses"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"New course is in the list\", () => pm.expect(pm.response.json().some(c => c.id === 5)).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get courses of student 101",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8080/api/courses/student/101"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Has 2 courses\", () => pm.expect(pm.response.json().length === 2).to.be.true);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Zipkin (9411)",
+      "item": [
+        {
+          "name": "Zipkin health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:9411/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Traced services",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:9411/api/v2/services"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "[\"student-service\", \"course-service\", \"api-gateway\"].forEach(n => pm.test(n + \" is traced\", () => pm.expect(pm.response.json()).to.include(n)));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
